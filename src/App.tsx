@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import logoImg from './assets/logo.png'
+import logoImg    from './assets/logo.png'
 import douotraImg from './assets/doutora.png'
 import referenciaImg from './assets/referencia.png'
+import { config, wa } from './config'
 
-const WA = 'https://wa.me/5521964636268?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação.'
-
-// ── Icons ───────────────────────────────────────────────────────────────────
+// ── Icons ────────────────────────────────────────────────────────────────────
 
 function IconPhone() {
   return (
@@ -102,70 +101,50 @@ function WhatsAppIconLg({ size = 20 }: { size?: number }) {
   )
 }
 
-// ── Decorative Tooth SVGs ────────────────────────────────────────────────────
-// Molar shape traced from referencia.png:
-//   • Crown: two distinct cusps, center valley, sides bow outward
-//   • Cervical waist: strong concavity on both sides
-//   • Roots: bifurcate into two separate roots, each tapering to rounded tip
-//   • Style: organic, slightly asymmetric, sketch-quality
+// ── Service icons map ─────────────────────────────────────────────────────────
 
-/**
- * Molar path traced from referencia.png — viewBox 0 0 220 300
- *
- * Left cusp: highest point. Right cusp: ~10px lower.
- * Crown sides bow outward, then strong S-curve inward at cervical.
- * Two roots bifurcate with deep V; each tapers to rounded tip.
- * The closed path traces the full silhouette clockwise.
- */
+const serviceIcons: Record<string, JSX.Element> = {
+  'sun': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>,
+  'heart': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>,
+  'edit': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>,
+  'plus-circle': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>,
+  'shield': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
+  'activity': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>,
+}
+
+// ── Decorative Tooth SVGs ─────────────────────────────────────────────────────
+
 const TOOTH = "M 70 24 C 82 30,98 44,110 48 C 122 42,140 32,150 34 C 162 34,196 68,196 106 C 196 130,182 146,168 152 C 172 164,184 182,188 208 C 190 232,184 260,174 276 C 168 284,154 286,148 278 C 142 270,136 250,126 224 C 118 206,112 188,108 174 C 104 188,96 210,88 234 C 80 256,72 276,60 282 C 52 286,38 282,34 272 C 26 258,24 232,28 208 C 32 184,44 164,48 150 C 38 140,22 122,22 106 C 22 74,42 36,70 24 Z"
 
-/** Hero illustration — referencia.png with brand color overlay */
 function ToothHero() {
   return (
     <div className="tooth-hero-wrap" aria-hidden="true">
       <img src={referenciaImg} alt="" className="tooth-ref-img" />
       <svg className="tooth-accents" viewBox="0 0 300 350" fill="none" xmlns="http://www.w3.org/2000/svg">
-
-        {/* ── red smile arc — right side ── */}
         <path d="M 272 52 Q 290 82,272 114" stroke="rgba(229,57,53,0.55)" strokeWidth="4" fill="none" strokeLinecap="round"/>
         <circle cx="272" cy="47"  r="5.5" fill="rgba(229,57,53,0.55)"/>
         <circle cx="272" cy="119" r="5.5" fill="rgba(229,57,53,0.55)"/>
-
-        {/* ── cyan ring (top-left) ── */}
         <circle cx="28" cy="48" r="16" stroke="rgba(93,200,216,0.35)" strokeWidth="2.5" fill="none"/>
         <circle cx="28" cy="48" r="5"  fill="rgba(93,200,216,0.25)"/>
-
-        {/* ── cyan ring (bottom-right) ── */}
         <circle cx="278" cy="290" r="22" stroke="rgba(93,200,216,0.20)" strokeWidth="2" fill="none"/>
-
-        {/* ── floating filled dots ── */}
         <circle cx="14"  cy="160" r="7"  fill="rgba(93,200,216,0.22)"/>
         <circle cx="288" cy="195" r="9"  fill="rgba(93,200,216,0.14)"/>
         <circle cx="20"  cy="280" r="5"  fill="rgba(229,57,53,0.12)"/>
         <circle cx="285" cy="140" r="4"  fill="rgba(229,57,53,0.18)"/>
         <circle cx="260" cy="310" r="6"  fill="rgba(93,200,216,0.18)"/>
-
-        {/* ── small cross/plus marks ── */}
         <line x1="46" y1="200" x2="46" y2="214" stroke="rgba(93,200,216,0.40)" strokeWidth="2" strokeLinecap="round"/>
         <line x1="39" y1="207" x2="53" y2="207" stroke="rgba(93,200,216,0.40)" strokeWidth="2" strokeLinecap="round"/>
-
         <line x1="256" y1="50" x2="256" y2="62" stroke="rgba(229,57,53,0.35)" strokeWidth="2" strokeLinecap="round"/>
         <line x1="250" y1="56" x2="262" y2="56" stroke="rgba(229,57,53,0.35)" strokeWidth="2" strokeLinecap="round"/>
-
-        {/* ── dashed arc — top left ── */}
         <path d="M 10 100 Q 40 60, 80 80" stroke="rgba(93,200,216,0.28)" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeDasharray="4 6"/>
-
-        {/* ── tiny dots trail ── */}
         <circle cx="100" cy="22"  r="3" fill="rgba(93,200,216,0.30)"/>
         <circle cx="120" cy="14"  r="2" fill="rgba(93,200,216,0.22)"/>
         <circle cx="140" cy="20"  r="3" fill="rgba(93,200,216,0.18)"/>
-
       </svg>
     </div>
   )
 }
 
-/** Watermark tooth — outline only, for section backgrounds */
 function ToothWatermark({ className }: { className?: string }) {
   return (
     <svg
@@ -175,62 +154,18 @@ function ToothWatermark({ className }: { className?: string }) {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <path
-        d={TOOTH}
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinejoin="round"
-        fill="none"
-      />
+      <path d={TOOTH} stroke="currentColor" strokeWidth="3" strokeLinejoin="round" fill="none" />
     </svg>
   )
 }
 
-// ── Services data ─────────────────────────────────────────────────────────────
-
-const services = [
-  {
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>,
-    title: 'Clareamento Dental',
-    desc: 'Sorriso mais branco e brilhante com técnicas seguras e eficazes.',
-  },
-  {
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>,
-    title: 'Limpeza e Prevenção',
-    desc: 'Profilaxia completa e orientação para manter sua saúde bucal sempre em dia.',
-  },
-  {
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>,
-    title: 'Restaurações',
-    desc: 'Restauramos dentes danificados com materiais estéticos de alta qualidade.',
-  },
-  {
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>,
-    title: 'Ortodontia',
-    desc: 'Alinhamento com aparelhos fixos, móveis e alinhadores transparentes.',
-  },
-  {
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
-    title: 'Estética Dental',
-    desc: 'Facetas, lentes de contato dental e muito mais para o sorriso que você merece.',
-  },
-  {
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>,
-    title: 'Tratamento de Canal',
-    desc: 'Procedimento indolor para salvar dentes comprometidos com total segurança.',
-  },
-]
-
 // ── Notification sound ────────────────────────────────────────────────────────
-// Browsers block AudioContext until user gesture — we unlock on first interaction.
 
 let _audioCtx: AudioContext | null = null
 
 function unlockAudio() {
   if (_audioCtx) return
-  try {
-    _audioCtx = new AudioContext()
-  } catch { /* not supported */ }
+  try { _audioCtx = new AudioContext() } catch { /* not supported */ }
 }
 
 function playNotificationSound() {
@@ -239,7 +174,6 @@ function playNotificationSound() {
     const ctx = _audioCtx
     if (ctx.state === 'suspended') ctx.resume()
     const t = ctx.currentTime
-
     const tone = (freq: number, start: number, dur: number, vol = 0.28) => {
       const osc = ctx.createOscillator()
       const g   = ctx.createGain()
@@ -253,7 +187,6 @@ function playNotificationSound() {
       osc.start(start)
       osc.stop(start + dur + 0.05)
     }
-
     tone(880,  t,        0.22, 0.30)
     tone(1320, t + 0.17, 0.22, 0.25)
     tone(1760, t + 0.32, 0.30, 0.18)
@@ -262,28 +195,17 @@ function playNotificationSound() {
 
 // ── Chat popup ────────────────────────────────────────────────────────────────
 
-const chatOptions = [
-  { label: 'Clareamento Dental',  msg: 'Olá!%20Tenho%20interesse%20em%20Clareamento%20Dental.%20Pode%20me%20dar%20mais%20informações%3F' },
-  { label: 'Limpeza e Prevenção', msg: 'Olá!%20Gostaria%20de%20agendar%20uma%20limpeza%20dental.' },
-  { label: 'Ortodontia',          msg: 'Olá!%20Tenho%20interesse%20em%20Ortodontia.%20Pode%20me%20dar%20mais%20informações%3F' },
-  { label: 'Estética Dental',     msg: 'Olá!%20Gostaria%20de%20saber%20mais%20sobre%20Estética%20Dental.' },
-  { label: 'Outros tratamentos',  msg: 'Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20serviços%20da%20%2BSorrisos.' },
-]
-
 function ChatPopup() {
   const [visible, setVisible] = useState(false)
   const [closed,  setClosed]  = useState(false)
 
   useEffect(() => {
-    // Unlock AudioContext on any interaction so browser allows sound
     const events = ['pointerdown', 'pointermove', 'scroll', 'keydown', 'touchstart'] as const
     events.forEach(ev => window.addEventListener(ev, unlockAudio, { once: true, passive: true }))
-
     const timer = setTimeout(() => {
       setVisible(true)
       playNotificationSound()
-    }, 5000)
-
+    }, config.chatDelayMs)
     return () => {
       clearTimeout(timer)
       events.forEach(ev => window.removeEventListener(ev, unlockAudio))
@@ -293,7 +215,7 @@ function ChatPopup() {
   if (closed) return null
 
   return (
-    <div className={`chat-popup ${visible ? 'chat-popup--in' : ''}`} role="dialog" aria-label="Atendimento +Sorrisos">
+    <div className={`chat-popup ${visible ? 'chat-popup--in' : ''}`} role="dialog" aria-label={`Atendimento ${config.clinicName}`}>
       <button className="chat-popup-close" onClick={() => setClosed(true)} aria-label="Fechar">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
           <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
@@ -302,24 +224,24 @@ function ChatPopup() {
 
       <div className="chat-popup-header">
         <div className="chat-popup-avatar-wrap">
-          <img src={douotraImg} alt="Atendente +Sorrisos" className="chat-popup-avatar" />
+          <img src={douotraImg} alt={`Atendente ${config.clinicName}`} className="chat-popup-avatar" />
           <span className="chat-popup-online" />
         </div>
         <div className="chat-popup-id">
-          <strong>Dra. Lorena · +Sorrisos</strong>
+          <strong>{config.doctorShort} · {config.clinicName}</strong>
           <span>Online agora</span>
         </div>
       </div>
 
       <div className="chat-popup-bubble">
-        <p>Qual serviço você está procurando hoje?</p>
+        <p>{config.chatQuestion}</p>
       </div>
 
       <div className="chat-popup-options">
-        {chatOptions.map((opt) => (
+        {config.chatOptions.map((opt) => (
           <a
             key={opt.label}
-            href={`https://wa.me/5521964636268?text=${opt.msg}`}
+            href={wa(opt.msg)}
             target="_blank"
             rel="noopener noreferrer"
             className="chat-popup-opt"
@@ -359,27 +281,27 @@ export default function App() {
       <div className="up-header">
         <div className="up-header-inner">
           <div className="up-header-left">
-            <a href="tel:5521964636268" className="up-item">
+            <a href={`tel:${config.phoneRaw}`} className="up-item">
               <IconPhone />
-              (21) 96463-6268
+              {config.phone}
             </a>
             <span className="up-sep" />
             <div className="up-item">
               <IconPin />
-              Rua Major Almeida Costa, 14 · Sala 201 · Campo Grande · Rio de Janeiro, RJ
+              {config.addressStreet} · {config.addressCity}
             </div>
           </div>
           <div className="up-header-right">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-dot" aria-label="Instagram">
+            <a href={config.instagram} target="_blank" rel="noopener noreferrer" className="social-dot" aria-label="Instagram">
               <IconInstagram />
             </a>
-            <a href={WA} target="_blank" rel="noopener noreferrer" className="social-dot" aria-label="WhatsApp">
+            <a href={wa()} target="_blank" rel="noopener noreferrer" className="social-dot" aria-label="WhatsApp">
               <IconWhatsApp />
             </a>
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-dot" aria-label="Facebook">
+            <a href={config.facebook} target="_blank" rel="noopener noreferrer" className="social-dot" aria-label="Facebook">
               <IconFacebook />
             </a>
-            <a href="mailto:contato@maissorrisos.com.br" className="social-dot" aria-label="E-mail">
+            <a href={`mailto:${config.email}`} className="social-dot" aria-label="E-mail">
               <IconMail />
             </a>
           </div>
@@ -390,15 +312,15 @@ export default function App() {
       <div className="nav-bar">
         <nav className="nav">
           <div className="nav-logo">
-            <img src={logoImg} alt="+Sorrisos" className="nav-logo-img" />
-            <span className="nav-brand">+Sorrisos</span>
+            <img src={logoImg} alt={config.clinicName} className="nav-logo-img" />
+            <span className="nav-brand">{config.clinicName}</span>
           </div>
           <div className="nav-links">
             <a href="#servicos">Serviços</a>
             <a href="#sobre">Equipe</a>
             <a href="#contato">Contato</a>
           </div>
-          <a className="nav-cta" href={WA} target="_blank" rel="noopener noreferrer">
+          <a className="nav-cta" href={wa()} target="_blank" rel="noopener noreferrer">
             Agendar Consulta
           </a>
         </nav>
@@ -406,29 +328,23 @@ export default function App() {
 
       {/* HERO */}
       <section className="hero">
-        {/* dot-board texture */}
         <div className="hero-dots" aria-hidden="true" />
-        {/* decorative background tooth */}
         <img src={referenciaImg} alt="" className="tooth-hero-bg" aria-hidden="true" />
-
         <div className="hero-inner">
-          {/* LEFT — text */}
           <div className="hero-content">
             <span className="hero-tag">
               <span className="hero-tag-dot" />
-              Clínica Odontológica · Campo Grande, Rio de Janeiro
+              {config.clinicType} · {config.cityTag}
             </span>
             <h1 className="hero-headline">
-              Nosso foco é<br />
-              <em>te fazer sorrir</em>
+              {config.heroHeadline[0]}<br />
+              <em>{config.heroHeadline[1]}</em>
             </h1>
-            <p className="hero-sub">
-              Cuidado odontológico completo, com atenção personalizada e tecnologia moderna — para você se apaixonar pelo seu sorriso.
-            </p>
+            <p className="hero-sub">{config.heroSub}</p>
             <div className="hero-actions">
-              <a className="btn-primary" href={WA} target="_blank" rel="noopener noreferrer">
+              <a className="btn-primary" href={wa()} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIconLg />
-                Agendar Avaliação Gratuita
+                {config.heroCtaLabel}
               </a>
               <a className="btn-ghost" href="#servicos">
                 Nossos serviços
@@ -436,8 +352,6 @@ export default function App() {
               </a>
             </div>
           </div>
-
-          {/* RIGHT — tooth illustration */}
           <div className="hero-illustration">
             <ToothHero />
           </div>
@@ -447,25 +361,15 @@ export default function App() {
       {/* TRUST STRIP */}
       <section className="trust">
         <div className="trust-inner">
-          <div className="badge-item" data-animate="fade-up" style={{transitionDelay: '0s'}}>
-            <span className="badge-num">+500</span>
-            <span className="badge-label">Pacientes Atendidos</span>
-          </div>
-          <div className="badge-divider" />
-          <div className="badge-item" data-animate="fade-up" style={{transitionDelay: '0.1s'}}>
-            <span className="badge-num">CRO 50663</span>
-            <span className="badge-label">Profissional Registrada</span>
-          </div>
-          <div className="badge-divider" />
-          <div className="badge-item" data-animate="fade-up" style={{transitionDelay: '0.2s'}}>
-            <span className="badge-num">EPAO 8372</span>
-            <span className="badge-label">Estabelecimento Regulado</span>
-          </div>
-          <div className="badge-divider" />
-          <div className="badge-item" data-animate="fade-up" style={{transitionDelay: '0.3s'}}>
-            <span className="badge-num">100%</span>
-            <span className="badge-label">Atendimento Humanizado</span>
-          </div>
+          {config.trustBadges.map((b, i) => (
+            <>
+              {i > 0 && <div className="badge-divider" key={`div-${i}`} />}
+              <div className="badge-item" key={b.num} data-animate="fade-up" style={{transitionDelay: `${i * 0.1}s`}}>
+                <span className="badge-num">{b.num}</span>
+                <span className="badge-label">{b.label}</span>
+              </div>
+            </>
+          ))}
         </div>
       </section>
 
@@ -478,9 +382,9 @@ export default function App() {
           <p>Uma linha completa de tratamentos para cuidar da saúde e estética do seu sorriso.</p>
         </div>
         <div className="services-grid">
-          {services.map((s, i) => (
+          {config.services.map((s, i) => (
             <div className="service-card" key={s.title} data-animate="fade-up" style={{transitionDelay: `${i * 0.07}s`}}>
-              <div className="service-icon">{s.icon}</div>
+              <div className="service-icon">{serviceIcons[s.iconKey]}</div>
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
             </div>
@@ -493,32 +397,32 @@ export default function App() {
         <div className="about-inner">
           <div className="about-photo-side" data-animate="fade-left">
             <div className="about-photo-frame">
-              <img src={douotraImg} alt="Dra. Lorena Cardoso" className="about-photo" />
+              <img src={douotraImg} alt={config.doctorName} className="about-photo" />
               <div className="about-photo-overlay">
                 <img src={logoImg} alt="" className="about-overlay-logo" />
                 <div>
-                  <strong>Dra. Lorena Cardoso</strong>
-                  <span>Cirurgiã-Dentista · CRO 50663</span>
+                  <strong>{config.doctorName}</strong>
+                  <span>{config.doctorTitle} · {config.doctorCRO}</span>
                 </div>
               </div>
             </div>
           </div>
           <div className="about-text-side" data-animate="fade-right">
             <span className="section-label">Nossa Equipe</span>
-            <h2>Conheça a Dra. Lorena Cardoso</h2>
-            <p>Com formação sólida e dedicação ao cuidado humanizado, a Dra. Lorena e sua equipe estão prontos para oferecer o melhor tratamento odontológico — com atenção, carinho e tecnologia de ponta.</p>
-            <p>Na <strong>+Sorrisos</strong>, cada paciente é único. Nosso compromisso é proporcionar uma experiência confortável e resultados que fazem você querer sorrir sempre.</p>
+            <h2>{config.aboutTitle}</h2>
+            <p>{config.aboutP1}</p>
+            <p dangerouslySetInnerHTML={{ __html: config.aboutP2 }} />
             <div className="credentials">
               <div className="cred-item">
                 <IconBadge />
-                <div><strong>CRO 50663</strong><span>Cirurgiã-Dentista registrada</span></div>
+                <div><strong>{config.doctorCRO}</strong><span>Cirurgiã-Dentista registrada</span></div>
               </div>
               <div className="cred-item">
                 <IconBadge />
-                <div><strong>EPAO 8372</strong><span>Estabelecimento regulamentado</span></div>
+                <div><strong>{config.doctorEPAO}</strong><span>Estabelecimento regulamentado</span></div>
               </div>
             </div>
-            <a className="btn-primary" href={WA} target="_blank" rel="noopener noreferrer">
+            <a className="btn-primary" href={wa()} target="_blank" rel="noopener noreferrer">
               <WhatsAppIconLg />
               Falar com a equipe
             </a>
@@ -532,10 +436,10 @@ export default function App() {
         <div className="cta-inner" data-animate="fade-up">
           <img src={logoImg} alt="" className="cta-logo" aria-hidden="true" />
           <div className="cta-text">
-            <h2>Pronto para transformar seu sorriso?</h2>
-            <p>Agende sua avaliação gratuita e dê o primeiro passo para o sorriso que você sempre sonhou.</p>
+            <h2>{config.ctaTitle}</h2>
+            <p>{config.ctaSub}</p>
           </div>
-          <a className="btn-primary large" href={WA} target="_blank" rel="noopener noreferrer">
+          <a className="btn-primary large" href={wa()} target="_blank" rel="noopener noreferrer">
             <WhatsAppIconLg size={22} />
             Agendar pelo WhatsApp
           </a>
@@ -554,39 +458,39 @@ export default function App() {
               <IconMapLg />
               <div>
                 <strong>Endereço</strong>
-                <p>Rua Major Almeida Costa, 14 — Sala 201</p>
-                <p>Campo Grande, Rio de Janeiro</p>
+                <p>{config.addressStreet}</p>
+                <p>{config.addressCity}</p>
               </div>
             </div>
             <div className="location-item">
               <IconPhoneLg />
               <div>
                 <strong>WhatsApp</strong>
-                <p>(21) 96463-6268</p>
+                <p>{config.phone}</p>
               </div>
             </div>
             <div className="location-item">
               <IconClock />
               <div>
                 <strong>Horário de Atendimento</strong>
-                <p>Segunda a Sexta: 8h às 18h</p>
-                <p>Sábado: 8h às 13h</p>
+                <p>{config.hoursWeekday}</p>
+                <p>{config.hoursSaturday}</p>
               </div>
             </div>
-            <a className="btn-primary" href={WA} target="_blank" rel="noopener noreferrer" style={{marginTop: '0.5rem'}}>
+            <a className="btn-primary" href={wa()} target="_blank" rel="noopener noreferrer" style={{marginTop: '0.5rem'}}>
               <WhatsAppIconLg />
               Agendar Consulta
             </a>
           </div>
           <a
-            href="https://maps.google.com/?q=Rua+Major+Almeida+Costa,14+Campo+Grande+Rio+de+Janeiro"
+            href={`https://maps.google.com/?q=${config.addressMapsQ}`}
             target="_blank"
             rel="noopener noreferrer"
             className="map-area"
           >
             <IconMapGrid />
             <strong>Ver no Google Maps</strong>
-            <p>Rua Major Almeida Costa, 14 — Sala 201<br />Campo Grande, Rio de Janeiro / RJ</p>
+            <p>{config.addressStreet}<br />{config.addressCity}</p>
           </a>
         </div>
       </section>
@@ -596,39 +500,39 @@ export default function App() {
         <div className="footer-inner">
           <div className="footer-brand">
             <div className="footer-logo-row">
-              <img src={logoImg} alt="+Sorrisos" className="footer-logo-img" />
-              <span className="footer-brand-name">+Sorrisos</span>
+              <img src={logoImg} alt={config.clinicName} className="footer-logo-img" />
+              <span className="footer-brand-name">{config.clinicName}</span>
             </div>
-            <p>Nosso foco é te fazer sorrir.</p>
+            <p>{config.clinicSlogan}</p>
           </div>
           <div className="footer-info">
-            <p><strong>RT.:</strong> CRO 50663 — Lorena Cardoso</p>
-            <p><strong>EPAO:</strong> 8372</p>
-            <p>Rua Major Almeida Costa, 14 — Sala 201</p>
-            <p>Campo Grande, Rio de Janeiro</p>
+            <p><strong>RT.:</strong> {config.doctorCRO} — {config.doctorName.replace('Dra. ', '')}</p>
+            <p><strong>EPAO:</strong> {config.doctorEPAO.replace('EPAO ', '')}</p>
+            <p>{config.addressStreet}</p>
+            <p>{config.addressCity}</p>
           </div>
           <div className="footer-contact">
             <span className="footer-contact-label">Fale conosco</span>
-            <a href={WA} target="_blank" rel="noopener noreferrer" className="footer-wa-link">
+            <a href={wa()} target="_blank" rel="noopener noreferrer" className="footer-wa-link">
               <WhatsAppIconLg />
-              (21) 96463-6268
+              {config.phone}
             </a>
             <div className="footer-socials">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-dot sm" aria-label="Instagram"><IconInstagram /></a>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-dot sm" aria-label="Facebook"><IconFacebook /></a>
-              <a href="mailto:contato@maissorrisos.com.br" className="social-dot sm" aria-label="E-mail"><IconMail /></a>
+              <a href={config.instagram} target="_blank" rel="noopener noreferrer" className="social-dot sm" aria-label="Instagram"><IconInstagram /></a>
+              <a href={config.facebook} target="_blank" rel="noopener noreferrer" className="social-dot sm" aria-label="Facebook"><IconFacebook /></a>
+              <a href={`mailto:${config.email}`} className="social-dot sm" aria-label="E-mail"><IconMail /></a>
             </div>
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} +Sorrisos Clínica Odontológica. Todos os direitos reservados.</p>
+          <p>© {new Date().getFullYear()} {config.clinicName} {config.clinicType}. Todos os direitos reservados.</p>
           <a
-            href="https://smartlanding.com.br"
+            href={config.devUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="footer-dev"
           >
-            Desenvolvido por <strong>SmartLanding</strong>
+            Desenvolvido por <strong>{config.devLabel}</strong>
           </a>
         </div>
       </footer>
@@ -637,7 +541,7 @@ export default function App() {
       <ChatPopup />
 
       {/* FAB */}
-      <a className="fab-whatsapp" href={WA} target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp">
+      <a className="fab-whatsapp" href={wa()} target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp">
         <WhatsAppIconLg size={26} />
       </a>
 
