@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import './App.css'
 import logoImg    from './assets/logo.png'
-import douotraImg from './assets/doutora.png'
 import referenciaImg from './assets/referencia.png'
 import { config, wa } from './config'
 
@@ -159,6 +158,26 @@ function ToothWatermark({ className }: { className?: string }) {
   )
 }
 
+// ── Doctor photo placeholder ──────────────────────────────────────────────────
+// Substitua por: import doctorImg from './assets/foto-dentista.png'
+// e troque <DoctorPhotoPlaceholder /> por <img src={doctorImg} ... />
+
+function DoctorPhotoPlaceholder({ className }: { className?: string }) {
+  return (
+    <div className={`doctor-placeholder ${className ?? ''}`} aria-hidden="true">
+      <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="240" rx="12" fill="var(--gray-100)"/>
+        {/* silhueta */}
+        <circle cx="100" cy="82" r="38" fill="var(--gray-110)"/>
+        <path d="M20 220 C20 170 60 145 100 145 C140 145 180 170 180 220" fill="var(--gray-110)"/>
+        {/* ícone jaleco */}
+        <path d="M78 145 L78 165 L100 155 L122 165 L122 145" fill="white" stroke="var(--cyan)" strokeWidth="2"/>
+        <text x="100" y="200" textAnchor="middle" fontSize="11" fill="var(--text-muted)" fontFamily="Inter,sans-serif">Adicionar foto</text>
+      </svg>
+    </div>
+  )
+}
+
 // ── Notification sound ────────────────────────────────────────────────────────
 
 let _audioCtx: AudioContext | null = null
@@ -224,7 +243,7 @@ function ChatPopup() {
 
       <div className="chat-popup-header">
         <div className="chat-popup-avatar-wrap">
-          <img src={douotraImg} alt={`Atendente ${config.clinicName}`} className="chat-popup-avatar" />
+          <DoctorPhotoPlaceholder className="chat-popup-avatar" />
           <span className="chat-popup-online" />
         </div>
         <div className="chat-popup-id">
@@ -397,7 +416,7 @@ export default function App() {
         <div className="about-inner">
           <div className="about-photo-side" data-animate="fade-left">
             <div className="about-photo-frame">
-              <img src={douotraImg} alt={config.doctorName} className="about-photo" />
+              <DoctorPhotoPlaceholder className="about-photo" />
               <div className="about-photo-overlay">
                 <img src={logoImg} alt="" className="about-overlay-logo" />
                 <div>

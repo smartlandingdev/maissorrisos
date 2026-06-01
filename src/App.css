@@ -866,6 +866,19 @@ a.up-item:hover { color: var(--cyan); }
   position: relative;
   flex-shrink: 0;
 }
+/* ── Doctor photo placeholder ── */
+.doctor-placeholder {
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  overflow: hidden;
+  background: var(--gray-100);
+}
+.doctor-placeholder svg {
+  width: 100%;
+  height: 100%;
+}
+
 .chat-popup-avatar {
   width: 42px;
   height: 42px;
@@ -873,6 +886,7 @@ a.up-item:hover { color: var(--cyan); }
   object-fit: cover;
   object-position: top center;
   border: 2px solid rgba(93,200,216,.5);
+  overflow: hidden;
 }
 .chat-popup-online {
   position: absolute;

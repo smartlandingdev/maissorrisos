@@ -5,57 +5,57 @@
 export const config = {
 
   // ── Clínica ────────────────────────────────────────────────────────────────
-  clinicName:   '+Sorrisos',
-  clinicSlogan: 'Nosso foco é te fazer sorrir.',
+  clinicName:   '[NOME DA CLÍNICA]',
+  clinicSlogan: '[Slogan da clínica]',
   clinicType:   'Clínica Odontológica',
-  city:         'Campo Grande, Rio de Janeiro',
-  cityTag:      'Campo Grande, Rio de Janeiro',   // exibido no hero tag
+  city:         '[Cidade, Estado]',
+  cityTag:      '[Cidade, Estado]',                // exibido no hero tag
 
   // ── Médico / Responsável Técnico ──────────────────────────────────────────
-  doctorName:      'Dra. Lorena Cardoso',
-  doctorShort:     'Lorena',                       // usado em mensagens curtas
+  doctorName:      'Dra. [Nome Sobrenome]',
+  doctorShort:     '[Nome]',                        // usado em mensagens curtas
   doctorTitle:     'Cirurgiã-Dentista',
-  doctorCRO:       'CRO 50663',                    // registro profissional
-  doctorEPAO:      'EPAO 8372',                    // registro do estabelecimento
+  doctorCRO:       'CRO [XXXXX]',                  // registro profissional
+  doctorEPAO:      'EPAO [XXXX]',                  // registro do estabelecimento
 
   // ── Contato ────────────────────────────────────────────────────────────────
-  phone:       '(21) 96463-6268',
-  phoneRaw:    '5521964636268',                    // apenas dígitos com DDI
-  email:       'contato@maissorrisos.com.br',
+  phone:       '(XX) XXXXX-XXXX',
+  phoneRaw:    '55XX[NUMERO]',                      // apenas dígitos com DDI
+  email:       'contato@[dominio].com.br',
 
   // ── Endereço ───────────────────────────────────────────────────────────────
-  addressStreet: 'Rua Major Almeida Costa, 14 — Sala 201',
-  addressCity:   'Campo Grande, Rio de Janeiro',
-  addressMapsQ:  'Rua+Major+Almeida+Costa,14+Campo+Grande+Rio+de+Janeiro',
+  addressStreet: '[Rua, Número — Complemento]',
+  addressCity:   '[Bairro, Cidade]',
+  addressMapsQ:  '[Rua+Numero+Bairro+Cidade]',      // formato para Google Maps
 
   // ── Horário ────────────────────────────────────────────────────────────────
-  hoursWeekday: 'Segunda a Sexta: 8h às 18h',
+  hoursWeekday:  'Segunda a Sexta: 8h às 18h',
   hoursSaturday: 'Sábado: 8h às 13h',
 
   // ── Redes sociais ──────────────────────────────────────────────────────────
-  instagram: 'https://instagram.com',
-  facebook:  'https://facebook.com',
+  instagram: 'https://instagram.com/[usuario]',
+  facebook:  'https://facebook.com/[pagina]',
 
   // ── WhatsApp — mensagens pré-configuradas ─────────────────────────────────
   waDefault: 'Olá!%20Gostaria%20de%20agendar%20uma%20avaliação.',
 
   // ── Hero ───────────────────────────────────────────────────────────────────
-  heroHeadline: ['Nosso foco é', 'te fazer sorrir'],
-  heroSub: 'Cuidado odontológico completo, com atenção personalizada e tecnologia moderna — para você se apaixonar pelo seu sorriso.',
+  heroHeadline: ['[Linha 1 do', 'título principal]'],
+  heroSub: '[Descrição curta dos diferenciais da clínica — 1 ou 2 frases.]',
   heroCtaLabel: 'Agendar Avaliação Gratuita',
 
   // ── Trust strip (números de credibilidade) ────────────────────────────────
   trustBadges: [
-    { num: '+500',      label: 'Pacientes Atendidos' },
-    { num: 'CRO 50663', label: 'Profissional Registrada' },
-    { num: 'EPAO 8372', label: 'Estabelecimento Regulado' },
-    { num: '100%',      label: 'Atendimento Humanizado' },
+    { num: '+[000]',      label: 'Pacientes Atendidos' },
+    { num: 'CRO [XXXXX]', label: 'Profissional Registrada' },
+    { num: 'EPAO [XXXX]', label: 'Estabelecimento Regulado' },
+    { num: '100%',        label: 'Atendimento Humanizado' },
   ],
 
   // ── Seção Sobre ────────────────────────────────────────────────────────────
-  aboutTitle: 'Conheça a Dra. Lorena Cardoso',
-  aboutP1: 'Com formação sólida e dedicação ao cuidado humanizado, a Dra. Lorena e sua equipe estão prontos para oferecer o melhor tratamento odontológico — com atenção, carinho e tecnologia de ponta.',
-  aboutP2: 'Na <strong>+Sorrisos</strong>, cada paciente é único. Nosso compromisso é proporcionar uma experiência confortável e resultados que fazem você querer sorrir sempre.',
+  aboutTitle: 'Conheça a Dra. [Nome Sobrenome]',
+  aboutP1: '[Parágrafo sobre formação, especialidades e diferenciais do profissional ou da equipe.]',
+  aboutP2: 'Na <strong>[NOME DA CLÍNICA]</strong>, cada paciente é único. [Descrição do compromisso e proposta de valor da clínica.]',
 
   // ── CTA banner ─────────────────────────────────────────────────────────────
   ctaTitle: 'Pronto para transformar seu sorriso?',
@@ -115,7 +115,7 @@ export const config = {
     { label: 'Limpeza e Prevenção', msg: 'Olá!%20Gostaria%20de%20agendar%20uma%20limpeza%20dental.' },
     { label: 'Ortodontia',          msg: 'Olá!%20Tenho%20interesse%20em%20Ortodontia.%20Pode%20me%20dar%20mais%20informações%3F' },
     { label: 'Estética Dental',     msg: 'Olá!%20Gostaria%20de%20saber%20mais%20sobre%20Estética%20Dental.' },
-    { label: 'Outros tratamentos',  msg: 'Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20serviços%20da%20%2BSorrisos.' },
+    { label: 'Outros tratamentos',  msg: 'Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20serviços%20da%20clínica.' },
   ],
 }
 
